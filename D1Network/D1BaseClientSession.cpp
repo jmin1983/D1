@@ -90,7 +90,7 @@ void D1BaseClientSession::implProcessConnected(bool firstConnectedProcess)
         D1BaseProtocol::Header header(D1BaseProtocol::Header::TYPE_ALIVE_CHECK);
         writeData((const uint8*)&header, sizeof(header));
         if (++_aliveCheckCount > _maxAliveCount) {
-            B1LOG("alive check failed -> client force to disconnect: id[%d], aliveCheckCount[%d], maxAliveCount[%d]", sessionHandleID(), _aliveCheckCount, _maxAliveCount);
+            B1LOG("alive check failed -> client force to disconnect: id[%d], aliveCheckCount[%d], maxAliveCount[%d]", sessionHandleID(), _aliveCheckCount.load(), _maxAliveCount);
             disconnect();
         }
     }

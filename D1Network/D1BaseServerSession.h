@@ -19,6 +19,8 @@
 #include <B1Network/B1ArrayBufferServerSession.h>
 #include <D1Network/D1BasePacketAnalyzer.h>
 
+#include <atomic>
+
 namespace BnD {
     class D1BasePacketMaker;
     class D1BaseServer;
@@ -31,10 +33,10 @@ namespace BnD {
         virtual ~D1BaseServerSession();
     private:
         const int32 _maxAliveCount;
-        int32 _aliveCheckCount;
+        std::atomic<int32> _aliveCheckCount;
     protected:
         D1BaseServer* _owner;
-        int32 _id;
+        std::atomic<int32> _id;
         D1BaseServerSessionMessageListener* _messageListener;
     protected:  //  D1BasePacketAnalyzer
         void implOnProtocolTypeAliveCheck() final;

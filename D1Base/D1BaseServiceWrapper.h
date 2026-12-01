@@ -165,7 +165,6 @@ namespace BnD {
         void stop()
         {
             if (_service) {
-                B1LOG("stopping %s", _service->toString().cString());
                 _service->stop();
             }
         }

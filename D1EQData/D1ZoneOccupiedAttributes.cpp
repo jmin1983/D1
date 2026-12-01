@@ -78,7 +78,7 @@ D1ZoneOccupiedAttributes& D1ZoneOccupiedAttributes::operator=(const D1ZoneOccupi
         B1String tmp;
         tmp.appendf("occupied_attribute changed by operator=: zoneID[%d]", zoneID());
         tmp.appendf("reservedTaskID[%lld -> %lld]", _reservedTaskID.second, d._reservedTaskID.second);
-        B1LOG(tmp.cString());
+        B1LOG("%s", tmp.cString());
     }
     D1ZoneDynamicAttributes::operator=(d);
     _reservedTaskID.second = d._reservedTaskID.second;

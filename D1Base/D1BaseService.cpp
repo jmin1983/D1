@@ -103,7 +103,6 @@ bool D1BaseService::implStart()
     if (CONSTS_DISABLE_PERFORMANCE_CHECK != perfInterval) {
         _performanceProfiler = std::make_shared<B1PerformanceProfiler>();
         if (_performanceProfiler->initialize()) {
-            checkPerformance();
             _performanceCheckTimer.start(perfInterval);
             _performanceCheckLogTimer.start(CONSTS_PERFORMANCE_CHECK_LOG_INTERVAL);
         }

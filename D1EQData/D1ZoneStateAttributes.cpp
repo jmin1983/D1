@@ -96,7 +96,7 @@ D1ZoneStateAttributes& D1ZoneStateAttributes::operator=(const D1ZoneStateAttribu
         tmp.appendf("state_attribute changed by operator=: zoneID[%d]", zoneID());
         PRINT_ATTRIBUTE_MEMBER(zoneState);
         tmp.appendf("alarmSerialNumber[%lld -> %lld]", _alarmID.second, d._alarmID.second);
-        B1LOG(tmp.cString());
+        B1LOG("%s", tmp.cString());
     }
     D1ZoneDynamicAttributes::operator=(d);
     _zoneState.second = d._zoneState.second;

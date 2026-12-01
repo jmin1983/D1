@@ -19,6 +19,8 @@
 #include <B1Network/B1ArrayBufferClientSession.h>
 #include <D1Network/D1BasePacketAnalyzer.h>
 
+#include <atomic>
+
 namespace BnD {
     class D1BaseClientSessionMessageListener;
     class D1BasePacketMaker;
@@ -30,7 +32,7 @@ namespace BnD {
         virtual ~D1BaseClientSession();
     private:
         const int32 _maxAliveCount;
-        int32 _aliveCheckCount;
+        std::atomic<int32> _aliveCheckCount;
         uint64 _lastReconnectTick;
         uint64 _nextReconnectInterval;
     protected:

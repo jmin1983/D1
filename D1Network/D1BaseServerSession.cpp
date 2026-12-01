@@ -52,7 +52,7 @@ void D1BaseServerSession::implOnProtocolTypeNotifyID(int32 id)
         return;
     }
     if (_id != D1Consts::ID_INVALID) {
-        B1LOG("handle already set -> disconnect: current_id[%d], requested_id[%d]", _id, id);
+        B1LOG("handle already set -> disconnect: current_id[%d], requested_id[%d]", _id.load(), id);
         disconnect();
         return;
     }
@@ -98,7 +98,7 @@ void D1BaseServerSession::onReadComplete(uint8* data, size_t dataSize)
 
 void D1BaseServerSession::implOnServerSessionDisconnected(int32 reason)
 {
-    B1LOG("remove handle: id[%d]", _id);
+    B1LOG("remove handle: id[%d]", _id.load());
     if (_id > -1) {
         owner()->handleManager()->removeID(_id);
     }
@@ -114,14 +114,14 @@ void D1BaseServerSession::implProcessConnected(bool firstConnectedProcess)
         const int32 maxAliveCountTimes = 10;
         if (++_aliveCheckCount > _maxAliveCount * maxAliveCountTimes) {
             B1LOG("set id timedout -> server force to disconnect: id[%d], aliveInterval[%d], aliveCheckCount[%d], maxAliveCount[%d]",
-                  _id, owner()->aliveInterval(), _aliveCheckCount, _maxAliveCount * maxAliveCountTimes);
+                  _id.load(), owner()->aliveInterval(), _aliveCheckCount.load(), _maxAliveCount * maxAliveCountTimes);
             disconnect();
         }
         return;
     }
     if (++_aliveCheckCount > _maxAliveCount) {
         B1LOG("alive check failed -> server force to disconnect: id[%d], aliveInterval[%d], aliveCheckCount[%d], maxAliveCount[%d]",
-              _id, owner()->aliveInterval(), _aliveCheckCount, _maxAliveCount);
+              _id.load(), owner()->aliveInterval(), _aliveCheckCount.load(), _maxAliveCount);
         disconnect();
     }
 }

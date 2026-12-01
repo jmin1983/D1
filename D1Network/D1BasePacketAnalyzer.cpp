@@ -37,7 +37,7 @@ auto D1BasePacketAnalyzer::implAnalyzeData(const D1BaseProtocol::Header& header,
         case D1BaseProtocol::Header::TYPE_BINARY:
             return analyzeProtocolTypeBinary(data, size, pos);
         default:
-            B1LOG("Unknown type: size[%u], recvdBuffer_size[%u]", size, _recvdBuffer.size());
+            B1LOG("Unknown type: size[%u], recvdBuffer_size[%u]", static_cast<uint32>(size), static_cast<uint32>(_recvdBuffer.size()));
             //assert(false);
             return ANALYZE_RESULT_FAIL;
     }

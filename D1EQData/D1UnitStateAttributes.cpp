@@ -96,7 +96,7 @@ D1UnitStateAttributes& D1UnitStateAttributes::operator=(const D1UnitStateAttribu
         tmp.appendf("unit_state_attribute changed by operator=: unitID[%d]", unitID());
         PRINT_ATTRIBUTE_MEMBER(unitState);
         tmp.appendf("alarmSerialNumber[%lld->%lld]", _alarmID.second, d._alarmID.second);
-        B1LOG(tmp.cString());
+        B1LOG("%s", tmp.cString());
     }
     D1UnitDynamicAttributes::operator=(d);
     _unitState.second = d._unitState.second;

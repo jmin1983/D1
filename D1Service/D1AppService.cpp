@@ -14,6 +14,7 @@
 #include "D1SMSClient.h"
 #include "D1SMSClientSessionListener.h"
 
+#include <B1Base/B1Condition.h>
 #include <B1Base/B1Thread.h>
 
 using namespace BnD;
