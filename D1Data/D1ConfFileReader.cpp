@@ -48,7 +48,7 @@ int32 D1ConfFileReader::defaultLogDays() const
 B1String D1ConfFileReader::implToString() const
 {
     B1String result;
-    result.appendf("\nconfig_logPath(empty to default):[%s], defalut:[%s]", logPath().cString(), defaultLogPath().cString());
+    result.appendf("\nconfig_logPath(empty to default):[%s], default:[%s]", logPath().cString(), defaultLogPath().cString());
     result.appendf("\nconfig_adminAddress:[%s]", adminAddress().cString());
     result.appendf("\nconfig_logDays(0 to default):[%d], default[%d]", logDays(), defaultLogDays());
     result.appendf("\nconfig_adminPort:[%d]", adminPort());
